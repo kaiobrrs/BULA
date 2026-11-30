@@ -1,35 +1,26 @@
 from pathlib import Path
 
-PASTA_DATABASE = Path("database")
+PASTA = Path("database")
 
 
 def preparar_arquivos():
-    PASTA_DATABASE.mkdir(exist_ok=True)
-    for nome in ("usuarios.txt", "medicamentos.txt", "horarios.txt"):
-        (PASTA_DATABASE / nome).touch(exist_ok=True)
+    PASTA.mkdir(exist_ok=True)
+    for nome in ["usuarios.txt", "medicamentos.txt", "horarios.txt"]:
+        (PASTA / nome).touch(exist_ok=True)
 
 
-def ler_registros(caminho):
-    """Lê os registros de usuários do arquivo TXT."""
+def ler_registros(nome, campos):
     registros = []
-    try:
-        with open(caminho, "r", encoding="utf-8") as arquivo:
-            for linha in arquivo:
-                partes = linha.strip().split(";")
-                if len(partes) == 6:
-                    registros.append({
-                        "id": partes[0], "nome": partes[1],
-                        "telefone": partes[2], "email": partes[3],
-                        "senha_hash": partes[4], "perfil": partes[5]
-                    })
-    except FileNotFoundError:
-        pass
+    with (PASTA / nome).open("r", encoding="utf-8") as arquivo:
+        for linha in arquivo:
+            valores = linha.strip().split(";")
+            if len(valores) == len(campos):
+                registros.append(dict(zip(campos, valores)))
     return registros
 
 
-def salvar_registro(caminho, registro):
-    """Salva um registro de usuário no arquivo TXT."""
-    campos = [registro[chave] for chave in
-              ("id", "nome", "telefone", "email", "senha_hash", "perfil")]
-    with open(caminho, "a", encoding="utf-8") as arquivo:
-        arquivo.write(";".join(str(campo) for campo in campos) + "\n")
+def salvar_registros(nome, registros, campos):
+    with (PASTA / nome).open("w", encoding="utf-8") as arquivo:
+        for registro in registros:
+            linha = ";".join(registro[campo] for campo in campos)
+            arquivo.write(linha + "\n")
