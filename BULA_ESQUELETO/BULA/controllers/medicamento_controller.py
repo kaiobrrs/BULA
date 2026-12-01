@@ -4,7 +4,7 @@ from utils.arquivos import ler_registros, salvar_registros
 ARQUIVO = "medicamentos.txt"
 CAMPOS = ("id", "usuario_id", "nome", "dose")
 
-#CARREGAR/CADASTRAR OS MEDICAMENTOS:
+#CADASTRAR OS MEDICAMENTOS:
 def carregar():
     return ler_registros(ARQUIVO, CAMPOS)   #IMPORTADA RECENTEMENTE
 
