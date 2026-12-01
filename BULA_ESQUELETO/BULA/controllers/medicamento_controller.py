@@ -49,9 +49,9 @@ def editar_medicamento(usuario):
             nome = input("Novo nome (Enter mantém): ").strip()
             dose = input("Nova dose (Enter mantém): ").strip()
             if nome:
-                item["nome"] = nome
+                item["nome"] = nome         #COMPROVAÇÃO
             if dose:
-                item["dose"] = dose
+                item["dose"] = dose         #COMPROVAÇÃO
             todos = carregar()
             for registro in todos:
                 if registro["id"] == escolha and registro["usuario_id"] == usuario["id"]:
