@@ -48,10 +48,10 @@ def editar_medicamento(usuario):
         if item["id"] == escolha and item["usuario_id"] == usuario["id"]:
             nome = input("Novo nome (Enter mantém): ").strip()
             dose = input("Nova dose (Enter mantém): ").strip()
-            if nome:
-                item["nome"] = nome         #SUBSTITUÍ NOME CADASTRADA PELO NOVO NOME
-            if dose:
-                item["dose"] = dose         #SUBSTITUÍ DOSE CADASTRADA PELA NOVA DOSE
+            if nome:                       #CASO O NOME TENHA SIDO MUDADO
+                item["nome"] = nome         #SUBSTITUÍ O NOME CADASTRADA PELO NOVO NOME
+            if dose:                       #CASO A DOSE TENHA SIDO MUDADA
+                item["dose"] = dose         #SUBSTITUÍ A DOSE CADASTRADA PELA NOVA DOSE
             todos = carregar() 
             for registro in todos:
                 if registro["id"] == escolha and registro["usuario_id"] == usuario["id"]:
